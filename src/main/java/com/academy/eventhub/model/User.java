@@ -47,4 +47,10 @@ public class User {
 
     @OneToMany(mappedBy = "organizer")
     private Set<Event> organizedEvents = new HashSet<>();
+
+    @OneToMany(mappedBy = "user")
+    private Set<Ticket> tickets = new HashSet<>();
+
+    @OneToMany(mappedBy = "user")
+    private Set<Feedback> feedbacks = new HashSet<>();
 }

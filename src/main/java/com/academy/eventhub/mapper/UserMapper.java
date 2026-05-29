@@ -21,6 +21,8 @@ public interface UserMapper {
     @Mapping(target = "role", ignore = true)
     @Mapping(target = "profile", ignore = true)
     @Mapping(target = "organizedEvents", ignore = true)
+    @Mapping(target = "tickets", ignore = true)
+    @Mapping(target = "feedbacks", ignore = true)
     User fromResponse(UserResponse userResponse);
 
     List<User> fromResponseList(List<UserResponse> userResponses);

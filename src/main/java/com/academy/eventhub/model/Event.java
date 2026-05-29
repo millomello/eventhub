@@ -9,7 +9,11 @@ import jakarta.persistence.JoinColumn;
 import jakarta.persistence.JoinTable;
 import jakarta.persistence.ManyToMany;
 import jakarta.persistence.ManyToOne;
+import jakarta.persistence.OneToMany;
 import jakarta.persistence.Table;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Size;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
@@ -30,23 +34,30 @@ public class Event {
     private Long id;
 
     @Column(nullable = false)
+    @NotBlank
+    @Size(max = 150)
     private String title;
 
     @Column(length = 2000)
+    @Size(max = 2000)
     private String description;
 
     @Column(nullable = false)
+    @NotNull
     private LocalDateTime startsAt;
 
     @Column(nullable = false)
+    @NotNull
     private LocalDateTime endsAt;
 
     @ManyToOne(optional = false)
     @JoinColumn(nullable = false)
+    @NotNull
     private User organizer;
 
     @ManyToOne(optional = false)
     @JoinColumn(nullable = false)
+    @NotNull
     private Venue venue;
 
     @ManyToMany
@@ -64,4 +75,10 @@ public class Event {
             inverseJoinColumns = @JoinColumn(name = "speaker_id")
     )
     private Set<Speaker> speakers = new HashSet<>();
+
+    @OneToMany(mappedBy = "event")
+    private Set<Ticket> tickets = new HashSet<>();
+
+    @OneToMany(mappedBy = "event")
+    private Set<Feedback> feedbacks = new HashSet<>();
 }

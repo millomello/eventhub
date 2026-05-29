@@ -21,6 +21,7 @@ public interface EventMapper {
     @Mapping(source = "organizer.email", target = "organizerEmail")
     @Mapping(source = "venue.id", target = "venueId")
     @Mapping(source = "venue.name", target = "venueName")
+    @Mapping(target = "availableSeats", ignore = true)
     EventResponse toResponse(Event event);
 
     List<EventResponse> toResponseList(List<Event> events);
@@ -38,6 +39,8 @@ public interface EventMapper {
     @Mapping(target = "venue", ignore = true)
     @Mapping(target = "tags", ignore = true)
     @Mapping(target = "speakers", ignore = true)
+    @Mapping(target = "tickets", ignore = true)
+    @Mapping(target = "feedbacks", ignore = true)
     Event fromRequest(EventRequest request);
 
     @Mapping(target = "id", ignore = true)
@@ -45,5 +48,7 @@ public interface EventMapper {
     @Mapping(target = "venue", ignore = true)
     @Mapping(target = "tags", ignore = true)
     @Mapping(target = "speakers", ignore = true)
+    @Mapping(target = "tickets", ignore = true)
+    @Mapping(target = "feedbacks", ignore = true)
     void updateEventFromRequest(EventRequest request, @MappingTarget Event event);
 }

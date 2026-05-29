@@ -29,12 +29,16 @@ public class SecurityConfig {
 
                         .requestMatchers("/me/**").hasAnyRole("USER", "ORGANIZER", "ADMIN")
                         .requestMatchers(HttpMethod.POST, "/events").hasAnyRole("ORGANIZER", "ADMIN")
+                        .requestMatchers(HttpMethod.POST, "/events/*/book").hasAnyRole("USER", "ORGANIZER", "ADMIN")
+                        .requestMatchers(HttpMethod.POST, "/events/*/feedback").hasAnyRole("USER", "ORGANIZER", "ADMIN")
                         .requestMatchers(HttpMethod.PUT, "/events/**").hasAnyRole("ORGANIZER", "ADMIN")
                         .requestMatchers(HttpMethod.DELETE, "/events/**").hasRole("ADMIN")
+                        .requestMatchers(HttpMethod.DELETE, "/tickets/**").hasAnyRole("USER", "ORGANIZER", "ADMIN")
                         .requestMatchers("/users/**").hasRole("ADMIN")
                         .requestMatchers("/profiles/**").hasRole("ADMIN")
                         .requestMatchers("/venues/**").hasRole("ADMIN")
                         .requestMatchers("/speakers/**").hasRole("ADMIN")
+                        .requestMatchers("/feedbacks/**").hasRole("ADMIN")
                         .requestMatchers("/admin/**").hasRole("ADMIN")
                         .requestMatchers("/organizer/**").hasAnyRole("ORGANIZER", "ADMIN")
 

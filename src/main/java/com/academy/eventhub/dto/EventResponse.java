@@ -32,6 +32,8 @@ public class EventResponse {
 
     private String venueName;
 
+    private Integer availableSeats;
+
     private Set<TagResponse> tags;
 
     private Set<SpeakerResponse> speakers;

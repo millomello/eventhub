@@ -9,19 +9,25 @@ import com.academy.eventhub.model.Event;
 import com.academy.eventhub.model.RoleName;
 import com.academy.eventhub.model.Speaker;
 import com.academy.eventhub.model.Tag;
+import com.academy.eventhub.model.TicketStatus;
 import com.academy.eventhub.model.User;
 import com.academy.eventhub.model.Venue;
 import com.academy.eventhub.repository.EventRepository;
 import com.academy.eventhub.repository.SpeakerRepository;
 import com.academy.eventhub.repository.TagRepository;
+import com.academy.eventhub.repository.TicketRepository;
 import com.academy.eventhub.repository.UserRepository;
 import com.academy.eventhub.repository.VenueRepository;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.server.ResponseStatusException;
 
+import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
@@ -35,16 +41,40 @@ public class EventService {
     private final VenueRepository venueRepository;
     private final TagRepository tagRepository;
     private final SpeakerRepository speakerRepository;
+    private final TicketRepository ticketRepository;
     private final EventMapper eventMapper;
 
     @Transactional(readOnly = true)
-    public List<EventResponse> getAllEvents() {
-        return eventMapper.toResponseList(eventRepository.findAll());
+    public Page<EventResponse> getAllEvents(
+            LocalDate date,
+            Set<Long> tagIds,
+            Long venueId,
+            Long organizerId,
+            Pageable pageable
+    ) {
+        LocalDateTime startOfDay = date != null ? date.atStartOfDay() : null;
+        LocalDateTime startOfNextDay = date != null ? date.plusDays(1).atStartOfDay() : null;
+
+        if (tagIds == null || tagIds.isEmpty()) {
+            return eventRepository.findAllWithFilters(startOfDay, startOfNextDay, venueId, organizerId, pageable)
+                    .map(this::toResponseWithAvailableSeats);
+        }
+
+        return eventRepository.findAllWithFiltersAndAllTags(
+                        startOfDay,
+                        startOfNextDay,
+                        tagIds,
+                        tagIds.size(),
+                        venueId,
+                        organizerId,
+                        pageable
+                )
+                .map(this::toResponseWithAvailableSeats);
     }
 
     @Transactional(readOnly = true)
     public EventResponse getEventById(Long id) {
-        return eventMapper.toResponse(findEventById(id));
+        return toResponseWithAvailableSeats(findEventById(id));
     }
 
     @Transactional
@@ -57,7 +87,7 @@ public class EventService {
         Event event = eventMapper.fromRequest(request);
         setEventRelations(event, request);
 
-        return eventMapper.toResponse(eventRepository.save(event));
+        return toResponseWithAvailableSeats(eventRepository.save(event));
     }
 
     @Transactional
@@ -71,7 +101,7 @@ public class EventService {
         eventMapper.updateEventFromRequest(request, event);
         setEventRelations(event, request);
 
-        return eventMapper.toResponse(event);
+        return toResponseWithAvailableSeats(event);
     }
 
     @Transactional
@@ -84,6 +114,17 @@ public class EventService {
         if (!request.getEndsAt().isAfter(request.getStartsAt())) {
             throw new ValidationException("Event end date must be after start date");
         }
+    }
+
+    private EventResponse toResponseWithAvailableSeats(Event event) {
+        return addAvailableSeats(eventMapper.toResponse(event));
+    }
+
+    private EventResponse addAvailableSeats(EventResponse response) {
+        long activeTickets = ticketRepository.countByEventIdAndStatus(response.getId(), TicketStatus.ACTIVE);
+        int venueCapacity = findVenueById(response.getVenueId()).getCapacity();
+        response.setAvailableSeats(venueCapacity - (int) activeTickets);
+        return response;
     }
 
     private void setEventRelations(Event event, EventRequest request) {
