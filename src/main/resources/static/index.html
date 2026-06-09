@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="it">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>EventHub</title>
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+    <div class="app-shell">
+        <header class="topbar">
+            <a class="brand" href="/index.html">
+                <span class="brand-mark">EH</span>
+                <span>EventHub</span>
+            </a>
+            <nav class="nav-actions" data-auth-action>
+                <a class="nav-link" href="/events.html">Eventi</a>
+                <a class="nav-link" href="/login.html">Accedi</a>
+                <a class="button" href="/signup.html">Registrati</a>
+            </nav>
+        </header>
+
+        <main class="main">
+            <section class="hero">
+                <div class="hero-copy">
+                    <p class="eyebrow">Eventi, ticket e feedback</p>
+                    <h1>Scopri gli eventi e gestisci la tua esperienza.</h1>
+                    <p>EventHub raccoglie eventi, speaker, venue, prenotazioni e recensioni in un unico progetto full stack.</p>
+                    <div class="nav-actions">
+                        <a class="button" href="/events.html">Sfoglia eventi</a>
+                    </div>
+                </div>
+                <div class="hero-panel" aria-label="Pubblico durante un evento"></div>
+            </section>
+
+            <section>
+                <div class="section-heading">
+                    <div>
+                        <h2>Prossimi eventi</h2>
+                    </div>
+                </div>
+                <div class="event-grid" data-events>
+                    <p class="status">Caricamento eventi...</p>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="/js/auth.js"></script>
+    <script src="/js/home.js"></script>
+</body>
+</html>

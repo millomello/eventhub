@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="it">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Feedback - EventHub</title>
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+    <div class="app-shell">
+        <header class="topbar">
+            <a class="brand" href="/index.html">
+                <span class="brand-mark">EH</span>
+                <span>EventHub</span>
+            </a>
+            <nav class="nav-actions" data-auth-action>
+                <a class="nav-link" href="/events.html">Eventi</a>
+                <a class="nav-link" href="/login.html">Accedi</a>
+                <a class="button" href="/signup.html">Registrati</a>
+            </nav>
+        </header>
+
+        <main class="main">
+            <section class="booking-panel">
+                <p class="eyebrow">Feedback</p>
+                <h1>Lascia un feedback</h1>
+                <form class="form" data-feedback-form>
+                    <div class="field">
+                        <label for="rating">Rating</label>
+                        <select id="rating" name="rating" required>
+                            <option value="5">5</option>
+                            <option value="4">4</option>
+                            <option value="3">3</option>
+                            <option value="2">2</option>
+                            <option value="1">1</option>
+                        </select>
+                    </div>
+                    <div class="field">
+                        <label for="comment">Commento</label>
+                        <textarea id="comment" name="comment" maxlength="1000"></textarea>
+                    </div>
+                    <button class="button" type="submit">Invia feedback</button>
+                    <p class="status" data-feedback-status></p>
+                </form>
+            </section>
+        </main>
+    </div>
+
+    <script src="/js/auth.js"></script>
+    <script src="/js/feedback.js"></script>
+</body>
+</html>

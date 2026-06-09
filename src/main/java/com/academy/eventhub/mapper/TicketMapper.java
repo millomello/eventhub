@@ -12,5 +12,7 @@ public interface TicketMapper {
     @Mapping(source = "user.email", target = "userEmail")
     @Mapping(source = "event.id", target = "eventId")
     @Mapping(source = "event.title", target = "eventTitle")
+    @Mapping(source = "event.startsAt", target = "eventStartsAt")
+    @Mapping(source = "event.endsAt", target = "eventEndsAt")
     TicketResponse toResponse(Ticket ticket);
 }

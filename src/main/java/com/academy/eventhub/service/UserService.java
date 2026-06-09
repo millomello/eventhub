@@ -32,12 +32,17 @@ public class UserService {
 
     @Transactional(readOnly = true)
     public List<UserResponse> getAllUsers() {
-        return userMapper.toResponseList(userRepository.findAll());
+        return userMapper.toResponseList(userRepository.findAllByOrderByIdAsc());
     }
 
     @Transactional(readOnly = true)
     public UserResponse getUserById(Long id) {
         return userMapper.toResponse(findUserById(id));
+    }
+
+    @Transactional(readOnly = true)
+    public UserResponse getUserByEmail(String email) {
+        return userMapper.toResponse(findUserByEmail(email));
     }
 
     @Transactional
@@ -94,11 +99,40 @@ public class UserService {
     public UserResponse updateUserRole(Long id, UserRoleRequest request) {
         User user = findUserById(id);
         user.setRole(findRoleByName(request.getRole()));
+
+        if (request.getRole() == RoleName.ADMIN) {
+            user.setBanned(false);
+        }
+
+        return userMapper.toResponse(user);
+    }
+
+    @Transactional
+    public UserResponse banUser(Long id) {
+        User user = findUserById(id);
+
+        if (user.getRole().getName() == RoleName.ADMIN) {
+            throw new ValidationException("Admin users cannot be banned");
+        }
+
+        user.setBanned(true);
+        return userMapper.toResponse(user);
+    }
+
+    @Transactional
+    public UserResponse unbanUser(Long id) {
+        User user = findUserById(id);
+        user.setBanned(false);
         return userMapper.toResponse(user);
     }
 
     private User findUserById(Long id) {
         return userRepository.findById(id)
+                .orElseThrow(() -> new ResourceNotFoundException("User not found"));
+    }
+
+    private User findUserByEmail(String email) {
+        return userRepository.findByEmail(email)
                 .orElseThrow(() -> new ResourceNotFoundException("User not found"));
     }
 

@@ -1,36 +1,42 @@
 # EventHub Academy 2026
 
-EventHub e' una piattaforma Spring Boot per pubblicare eventi, prenotare biglietti standard/VIP e raccogliere feedback post-evento.
+EventHub e' una piattaforma full stack per pubblicare eventi, prenotare biglietti standard/VIP e lasciare feedback sugli eventi conclusi.
 
 ## Stack
 
 - Java 17+
-- Spring Boot 3.x
+- Spring Boot 4.x
 - Spring Data JPA / Hibernate
-- Spring Security con HTTP Basic e password BCrypt
-- PostgreSQL in Docker
-- springdoc-openapi / Swagger UI
-- Frontend statico HTML, CSS e JavaScript vanilla
+- Spring Security con HTTP Basic e BCrypt
+- PostgreSQL e Adminer con Docker
+- MapStruct e Lombok
+- Swagger/OpenAPI
+- Frontend statico HTML, CSS e JavaScript
 
-## Avvio locale
+## Setup
 
 Prerequisiti:
 
-- Docker
+- Docker Desktop
 - Java 17 o superiore
 
-Comandi:
+Avvio database e Adminer:
 
 ```bash
 docker compose up -d
+```
+
+Avvio applicazione:
+
+```bash
 ./mvnw spring-boot:run
 ```
 
-URL utili:
+URL principali:
 
-- Frontend: http://localhost:8080
-- Swagger UI: http://localhost:8080/swagger-ui.html
-- Adminer: http://localhost:8081
+- Frontend: `http://localhost:8080`
+- Swagger UI: `http://localhost:8080/swagger-ui.html`
+- Adminer: `http://localhost:8081`
 
 Database:
 
@@ -40,41 +46,90 @@ Database:
 - User: `eventhub`
 - Password: `eventhub`
 
-## Credenziali demo
+Adminer:
 
-Tutti gli account seed usano password `password`.
+- Server: `postgres`
+- Database: `eventhub`
+- User: `eventhub`
+- Password: `eventhub`
+
+## Credenziali Demo
+
+Tutti gli account demo usano password:
+
+```text
+password
+```
+
+Account disponibili:
 
 - Admin: `admin@eventhub.local`
 - Organizer: `organizer@eventhub.local`
 - User: `user@eventhub.local`
 
-## Funzionalita' implementate
+## Comandi Utili
 
-- Registrazione e login HTTP Basic.
-- Ruoli `USER`, `ORGANIZER`, `ADMIN`.
-- Profilo utente modificabile.
-- Cataloghi venue, tag e speaker.
-- CRUD eventi per organizer/admin.
-- Lista eventi pubblica con filtri data, tag, venue e organizer.
-- Prenotazione ticket standard/VIP.
-- Cancellazione prenotazione prima dell'inizio evento.
-- Feedback solo dopo evento concluso e con ticket valido.
-- Ban utente con cancellazione automatica dei ticket futuri.
-- Gestione errori centralizzata con JSON uniforme.
-- Frontend statico minimo per demo end-to-end.
+Avviare i container:
 
-## Test
+```bash
+docker compose up -d
+```
+
+Fermare i container:
+
+```bash
+docker compose down
+```
+
+Avviare Spring Boot:
+
+```bash
+./mvnw spring-boot:run
+```
+
+Eseguire i test:
 
 ```bash
 ./mvnw test
 ```
 
-Sono presenti test sul caricamento del contesto e test unitari iniziali per `EventService` e `TicketService`.
+Verificare il file Docker Compose:
 
-## Roadmap prossimi step
+```bash
+docker compose config
+```
 
-- Completare CRUD update per tag e speaker.
-- Espandere la collection Postman.
-- Migliorare la pagina organizer con modifica evento e partecipanti.
-- Aggiungere piu' test sulle regole di business.
-- Preparare script demo finale.
+## Funzionalita'
+
+- Registrazione e login con HTTP Basic.
+- Ruoli `USER`, `ORGANIZER`, `ADMIN`.
+- Navbar dinamica in base al ruolo.
+- Modifica del proprio profilo utente dall'area personale.
+- Lista eventi pubblica con filtri per data, tag, venue e organizer.
+- Dettaglio evento con venue, speaker, tag, posti disponibili e feedback.
+- Prenotazione ticket `STANDARD` o `VIP`.
+- Cancellazione prenotazioni solo per eventi non conclusi.
+- Area personale con prenotazioni divise tra prossimi eventi ed eventi conclusi.
+- Feedback solo per eventi conclusi e solo con ticket valido.
+- Media voto per evento.
+- CRUD utenti, profili, venue, speaker, eventi, ticket e feedback.
+- Gestione admin per utenti, ruoli, ban e venue.
+- Blocco ban per utenti admin.
+- Seeder iniziale con dati demo.
+- Gestione errori centralizzata con risposte JSON.
+- Documentazione API tramite Swagger.
+- Collection Postman in `docs/postman/`.
+
+## Screenshot
+
+Home:
+
+![Home](docs/screenshots/home.png)
+
+Lista eventi:
+
+![Lista eventi](docs/screenshots/events.png)
+
+Dettaglio evento:
+
+![Dettaglio evento](docs/screenshots/event-detail.png)

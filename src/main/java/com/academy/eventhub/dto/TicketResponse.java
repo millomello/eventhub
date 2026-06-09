@@ -8,6 +8,7 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 import java.math.BigDecimal;
+import java.time.LocalDateTime;
 
 @Getter
 @Setter
@@ -24,6 +25,10 @@ public class TicketResponse {
     private Long eventId;
 
     private String eventTitle;
+
+    private LocalDateTime eventStartsAt;
+
+    private LocalDateTime eventEndsAt;
 
     private TicketType type;
 
