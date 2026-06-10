@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="it">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Modifica evento - EventHub</title>
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+    <div class="app-shell">
+        <header class="topbar">
+            <a class="brand" href="/index.html">
+                <span class="brand-mark">EH</span>
+                <span>EventHub</span>
+            </a>
+            <nav class="nav-actions" data-auth-action>
+                <a class="nav-link" href="/events.html">Eventi</a>
+                <a class="nav-link" href="/login.html">Accedi</a>
+                <a class="button" href="/signup.html">Registrati</a>
+            </nav>
+        </header>
+
+        <main class="main">
+            <a class="muted-link" href="/organizer-events.html">Torna ai miei eventi</a>
+
+            <section class="section-heading">
+                <div>
+                    <p class="eyebrow">Area organizer</p>
+                    <h1>Modifica evento</h1>
+                    <p>Aggiorna dati, venue, tag e speaker dell'evento selezionato.</p>
+                </div>
+            </section>
+
+            <p class="status" data-page-status>Caricamento evento...</p>
+
+            <section class="booking-panel" data-edit-content hidden>
+                <h2 data-event-title>Evento</h2>
+                <form class="form" data-edit-form>
+                    <div class="field">
+                        <label for="edit-title">Titolo</label>
+                        <input id="edit-title" name="title" type="text" required maxlength="150">
+                    </div>
+                    <div class="field">
+                        <label for="edit-description">Descrizione</label>
+                        <textarea id="edit-description" name="description" maxlength="2000"></textarea>
+                    </div>
+                    <div class="form-row">
+                        <div class="field">
+                            <label for="edit-startsAt">Inizio</label>
+                            <input id="edit-startsAt" name="startsAt" type="datetime-local" required>
+                        </div>
+                        <div class="field">
+                            <label for="edit-endsAt">Fine</label>
+                            <input id="edit-endsAt" name="endsAt" type="datetime-local" required>
+                        </div>
+                    </div>
+                    <div class="field search-select" data-select="edit-venue" data-kind="venue" data-mode="single">
+                        <label for="edit-venue-search">Venue</label>
+                        <input id="edit-venue-search" type="text" placeholder="Cerca venue" data-select-search>
+                        <div class="selected-tags" data-select-selected></div>
+                        <div class="tag-options" data-select-options hidden></div>
+                    </div>
+                    <div class="field search-select" data-select="edit-tags" data-kind="tag" data-mode="multiple">
+                        <label for="edit-tag-search">Tag</label>
+                        <input id="edit-tag-search" type="text" placeholder="Cerca tag" data-select-search>
+                        <div class="selected-tags" data-select-selected></div>
+                        <div class="tag-options" data-select-options hidden></div>
+                    </div>
+                    <div class="field search-select" data-select="edit-speakers" data-kind="speaker" data-mode="multiple">
+                        <label for="edit-speaker-search">Speaker</label>
+                        <input id="edit-speaker-search" type="text" placeholder="Cerca speaker" data-select-search>
+                        <div class="selected-tags" data-select-selected></div>
+                        <div class="tag-options" data-select-options hidden></div>
+                    </div>
+                    <div class="form-actions">
+                        <button class="button" type="submit">Salva modifiche</button>
+                        <a class="button secondary" href="/organizer-events.html">Annulla</a>
+                    </div>
+                    <p class="status" data-edit-status></p>
+                </form>
+            </section>
+        </main>
+    </div>
+
+    <script src="/js/auth.js"></script>
+    <script src="/js/event-edit.js"></script>
+</body>
+</html>

@@ -19,7 +19,9 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.server.ResponseStatusException;
 
+import java.util.Comparator;
 import java.time.LocalDateTime;
+import java.util.List;
 
 @Service
 @RequiredArgsConstructor
@@ -62,7 +64,20 @@ public class TicketService {
             throw new ValidationException("Ticket is already cancelled");
         }
 
+        validateTicketEventIsNotConcluded(ticket);
+
         ticket.setStatus(TicketStatus.CANCELLED);
+    }
+
+    @Transactional(readOnly = true)
+    public List<TicketResponse> getMyBookings(String authenticatedEmail) {
+        return ticketRepository.findByUserEmailOrderByEventStartsAtAsc(authenticatedEmail)
+                .stream()
+                .sorted(Comparator
+                        .comparing(this::isTicketEventConcluded)
+                        .thenComparing(ticket -> ticket.getEvent().getStartsAt()))
+                .map(ticketMapper::toResponse)
+                .toList();
     }
 
     private void validateEventIsNotPast(Event event) {
@@ -90,6 +105,18 @@ public class TicketService {
         if (hasActiveTicket) {
             throw new ValidationException("User already has an active ticket for this event");
         }
+    }
+
+    private void validateTicketEventIsNotConcluded(Ticket ticket) {
+        if (isTicketEventConcluded(ticket)) {
+            throw new ValidationException("Cannot cancel tickets for concluded events");
+        }
+    }
+
+    private boolean isTicketEventConcluded(Ticket ticket) {
+        Event event = ticket.getEvent();
+        LocalDateTime eventEnd = event.getEndsAt() != null ? event.getEndsAt() : event.getStartsAt();
+        return eventEnd.isBefore(LocalDateTime.now());
     }
 
     private boolean isAdmin(User user) {

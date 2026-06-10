@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="it">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Admin - EventHub</title>
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+    <div class="app-shell">
+        <header class="topbar">
+            <a class="brand" href="/index.html">
+                <span class="brand-mark">EH</span>
+                <span>EventHub</span>
+            </a>
+            <nav class="nav-actions" data-auth-action>
+                <a class="nav-link" href="/events.html">Eventi</a>
+                <a class="nav-link" href="/login.html">Accedi</a>
+                <a class="button" href="/signup.html">Registrati</a>
+            </nav>
+        </header>
+
+        <main class="main">
+            <section class="section-heading">
+                <div>
+                    <p class="eyebrow">Area admin</p>
+                    <h1>Amministrazione</h1>
+                    <p>Gestisci utenti, venue, tag e speaker.</p>
+                </div>
+            </section>
+
+            <p class="status" data-page-status>Caricamento area admin...</p>
+
+            <section data-admin-content hidden>
+                <div class="admin-tabs">
+                    <button class="admin-tab active" type="button" data-admin-tab="users">Utenti</button>
+                    <button class="admin-tab" type="button" data-admin-tab="venues">Venue</button>
+                    <button class="admin-tab" type="button" data-admin-tab="tags">Tag</button>
+                    <button class="admin-tab" type="button" data-admin-tab="speakers">Speaker</button>
+                </div>
+
+                <section class="booking-panel" data-admin-section="users">
+                    <div class="section-heading compact-heading">
+                        <div>
+                            <h2>Utenti</h2>
+                            <p>Modifica ruolo o stato di ban degli utenti registrati.</p>
+                        </div>
+                    </div>
+                    <div class="table-wrap">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Email</th>
+                                    <th>Nome</th>
+                                    <th>Ruolo</th>
+                                    <th>Stato</th>
+                                    <th>Azioni</th>
+                                </tr>
+                            </thead>
+                            <tbody data-users-table></tbody>
+                        </table>
+                    </div>
+                    <p class="status" data-users-status></p>
+                </section>
+
+                <section class="admin-layout" data-admin-section="venues" hidden>
+                    <div>
+                        <section class="booking-panel">
+                            <div class="section-heading compact-heading">
+                                <div>
+                                    <h2>Venue</h2>
+                                    <p>Lista delle sedi disponibili per gli eventi.</p>
+                                </div>
+                            </div>
+                            <div class="event-grid" data-venues-list></div>
+                            <p class="status" data-venues-status></p>
+                        </section>
+                    </div>
+
+                    <div class="management-forms">
+                        <section class="booking-panel">
+                            <h2>Crea venue</h2>
+                            <form class="form" data-create-venue-form>
+                                <div class="field">
+                                    <label for="create-venue-name">Nome</label>
+                                    <input id="create-venue-name" name="name" type="text" required maxlength="150">
+                                </div>
+                                <div class="field">
+                                    <label for="create-venue-address">Indirizzo</label>
+                                    <input id="create-venue-address" name="address" type="text" required maxlength="255">
+                                </div>
+                                <div class="field">
+                                    <label for="create-venue-city">Citta</label>
+                                    <input id="create-venue-city" name="city" type="text" required maxlength="100">
+                                </div>
+                                <div class="field">
+                                    <label for="create-venue-capacity">Capienza</label>
+                                    <input id="create-venue-capacity" name="capacity" type="number" min="1" required>
+                                </div>
+                                <button class="button" type="submit">Crea venue</button>
+                                <p class="status" data-create-venue-status></p>
+                            </form>
+                        </section>
+
+                        <section class="booking-panel">
+                            <h2>Modifica venue</h2>
+                            <form class="form" data-edit-venue-form>
+                                <div class="field">
+                                    <label for="edit-venue-id">Venue ID</label>
+                                    <input id="edit-venue-id" name="id" type="number" min="1" required readonly>
+                                </div>
+                                <div class="field">
+                                    <label for="edit-venue-name">Nome</label>
+                                    <input id="edit-venue-name" name="name" type="text" required maxlength="150">
+                                </div>
+                                <div class="field">
+                                    <label for="edit-venue-address">Indirizzo</label>
+                                    <input id="edit-venue-address" name="address" type="text" required maxlength="255">
+                                </div>
+                                <div class="field">
+                                    <label for="edit-venue-city">Citta</label>
+                                    <input id="edit-venue-city" name="city" type="text" required maxlength="100">
+                                </div>
+                                <div class="field">
+                                    <label for="edit-venue-capacity">Capienza</label>
+                                    <input id="edit-venue-capacity" name="capacity" type="number" min="1" required>
+                                </div>
+                                <button class="button" type="submit">Salva modifiche</button>
+                                <p class="status" data-edit-venue-status></p>
+                            </form>
+                        </section>
+                    </div>
+                </section>
+
+                <section class="admin-layout" data-admin-section="tags" hidden>
+                    <div>
+                        <section class="booking-panel">
+                            <div class="section-heading compact-heading">
+                                <div>
+                                    <h2>Tag</h2>
+                                    <p>Lista dei tag disponibili per classificare gli eventi.</p>
+                                </div>
+                            </div>
+                            <div class="event-grid" data-tags-list></div>
+                            <p class="status" data-tags-status></p>
+                        </section>
+                    </div>
+
+                    <div class="management-forms">
+                        <section class="booking-panel">
+                            <h2>Crea tag</h2>
+                            <form class="form" data-create-tag-form>
+                                <div class="field">
+                                    <label for="create-tag-name">Nome</label>
+                                    <input id="create-tag-name" name="name" type="text" required maxlength="100">
+                                </div>
+                                <button class="button" type="submit">Crea tag</button>
+                                <p class="status" data-create-tag-status></p>
+                            </form>
+                        </section>
+
+                        <section class="booking-panel">
+                            <h2>Modifica tag</h2>
+                            <form class="form" data-edit-tag-form>
+                                <div class="field">
+                                    <label for="edit-tag-id">Tag ID</label>
+                                    <input id="edit-tag-id" name="id" type="number" min="1" required readonly>
+                                </div>
+                                <div class="field">
+                                    <label for="edit-tag-name">Nome</label>
+                                    <input id="edit-tag-name" name="name" type="text" required maxlength="100">
+                                </div>
+                                <button class="button" type="submit">Salva modifiche</button>
+                                <p class="status" data-edit-tag-status></p>
+                            </form>
+                        </section>
+                    </div>
+                </section>
+
+                <section class="admin-layout" data-admin-section="speakers" hidden>
+                    <div>
+                        <section class="booking-panel">
+                            <div class="section-heading compact-heading">
+                                <div>
+                                    <h2>Speaker</h2>
+                                    <p>Lista degli speaker disponibili per gli eventi.</p>
+                                </div>
+                            </div>
+                            <div class="event-grid" data-speakers-list></div>
+                            <p class="status" data-speakers-status></p>
+                        </section>
+                    </div>
+
+                    <div class="management-forms">
+                        <section class="booking-panel">
+                            <h2>Crea speaker</h2>
+                            <form class="form" data-create-speaker-form>
+                                <div class="field">
+                                    <label for="create-speaker-name">Nome</label>
+                                    <input id="create-speaker-name" name="name" type="text" required maxlength="150">
+                                </div>
+                                <div class="field">
+                                    <label for="create-speaker-photo-url">Foto</label>
+                                    <input id="create-speaker-photo-url" name="photoUrl" type="text" maxlength="500" placeholder="/images/speaker-placeholder.jpg">
+                                </div>
+                                <div class="field">
+                                    <label for="create-speaker-bio">Bio</label>
+                                    <textarea id="create-speaker-bio" name="bio" maxlength="1000"></textarea>
+                                </div>
+                                <button class="button" type="submit">Crea speaker</button>
+                                <p class="status" data-create-speaker-status></p>
+                            </form>
+                        </section>
+
+                        <section class="booking-panel">
+                            <h2>Modifica speaker</h2>
+                            <form class="form" data-edit-speaker-form>
+                                <div class="field">
+                                    <label for="edit-speaker-id">Speaker ID</label>
+                                    <input id="edit-speaker-id" name="id" type="number" min="1" required readonly>
+                                </div>
+                                <div class="field">
+                                    <label for="edit-speaker-name">Nome</label>
+                                    <input id="edit-speaker-name" name="name" type="text" required maxlength="150">
+                                </div>
+                                <div class="field">
+                                    <label for="edit-speaker-photo-url">Foto</label>
+                                    <input id="edit-speaker-photo-url" name="photoUrl" type="text" maxlength="500" placeholder="/images/speaker-placeholder.jpg">
+                                </div>
+                                <div class="field">
+                                    <label for="edit-speaker-bio">Bio</label>
+                                    <textarea id="edit-speaker-bio" name="bio" maxlength="1000"></textarea>
+                                </div>
+                                <button class="button" type="submit">Salva modifiche</button>
+                                <p class="status" data-edit-speaker-status></p>
+                            </form>
+                        </section>
+                    </div>
+                </section>
+            </section>
+        </main>
+    </div>
+
+    <script src="/js/auth.js"></script>
+    <script src="/js/admin.js"></script>
+</body>
+</html>

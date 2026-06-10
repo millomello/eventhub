@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="it">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Gestione eventi - EventHub</title>
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+    <div class="app-shell">
+        <header class="topbar">
+            <a class="brand" href="/index.html">
+                <span class="brand-mark">EH</span>
+                <span>EventHub</span>
+            </a>
+            <nav class="nav-actions" data-auth-action>
+                <a class="nav-link" href="/events.html">Eventi</a>
+                <a class="nav-link" href="/login.html">Accedi</a>
+                <a class="button" href="/signup.html">Registrati</a>
+            </nav>
+        </header>
+
+        <main class="main">
+            <section class="section-heading">
+                <div>
+                    <p class="eyebrow">Area organizer</p>
+                    <h1>Gestione eventi</h1>
+                    <p>Crea nuovi eventi e modifica quelli che hai organizzato.</p>
+                </div>
+            </section>
+
+            <p class="status" data-page-status>Caricamento area organizer...</p>
+
+            <section class="organizer-layout" data-organizer-content hidden>
+                <div>
+                    <div class="section-heading">
+                        <div>
+                            <h2>I tuoi eventi</h2>
+                            <p>Apri un evento per modificarlo o controllarne il dettaglio.</p>
+                        </div>
+                    </div>
+                    <div class="event-grid" data-organizer-events></div>
+                </div>
+
+                <div class="management-forms">
+                    <section class="booking-panel">
+                        <h2>Crea evento</h2>
+                        <form class="form" data-create-form>
+                            <div class="field">
+                                <label for="create-title">Titolo</label>
+                                <input id="create-title" name="title" type="text" required maxlength="150">
+                            </div>
+                            <div class="field">
+                                <label for="create-description">Descrizione</label>
+                                <textarea id="create-description" name="description" maxlength="2000"></textarea>
+                            </div>
+                            <div class="form-row">
+                                <div class="field">
+                                    <label for="create-startsAt">Inizio</label>
+                                    <input id="create-startsAt" name="startsAt" type="datetime-local" required>
+                                </div>
+                                <div class="field">
+                                    <label for="create-endsAt">Fine</label>
+                                    <input id="create-endsAt" name="endsAt" type="datetime-local" required>
+                                </div>
+                            </div>
+                            <div class="field search-select" data-select="create-venue" data-kind="venue" data-mode="single">
+                                <label for="create-venue-search">Venue</label>
+                                <input id="create-venue-search" type="text" placeholder="Cerca venue" data-select-search>
+                                <div class="selected-tags" data-select-selected></div>
+                                <div class="tag-options" data-select-options hidden></div>
+                            </div>
+                            <div class="field search-select" data-select="create-tags" data-kind="tag" data-mode="multiple">
+                                <label for="create-tag-search">Tag</label>
+                                <input id="create-tag-search" type="text" placeholder="Cerca tag" data-select-search>
+                                <div class="selected-tags" data-select-selected></div>
+                                <div class="tag-options" data-select-options hidden></div>
+                            </div>
+                            <div class="field search-select" data-select="create-speakers" data-kind="speaker" data-mode="multiple">
+                                <label for="create-speaker-search">Speaker</label>
+                                <input id="create-speaker-search" type="text" placeholder="Cerca speaker" data-select-search>
+                                <div class="selected-tags" data-select-selected></div>
+                                <div class="tag-options" data-select-options hidden></div>
+                            </div>
+                            <button class="button" type="submit">Crea evento</button>
+                            <p class="status" data-create-status></p>
+                        </form>
+                    </section>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="/js/auth.js"></script>
+    <script src="/js/organizer-events.js"></script>
+</body>
+</html>

@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="it">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Accedi - EventHub</title>
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+    <main class="auth-layout">
+        <section class="auth-visual" aria-label="Evento dal vivo"></section>
+        <section class="auth-panel">
+            <div class="auth-card">
+                <a class="brand" href="/index.html">
+                    <span class="brand-mark">EH</span>
+                    <span>EventHub</span>
+                </a>
+                <h1>Accedi</h1>
+                <p class="status">Usa email e password del tuo account.</p>
+
+                <form class="form" data-login-form>
+                    <div class="field">
+                        <label for="email">Email</label>
+                        <input id="email" name="email" type="email" autocomplete="email" required>
+                    </div>
+                    <div class="field">
+                        <label for="password">Password</label>
+                        <input id="password" name="password" type="password" autocomplete="current-password" required>
+                    </div>
+                    <button class="button" type="submit">Accedi</button>
+                    <p class="status" data-status></p>
+                </form>
+
+                <p class="muted-link">Non hai un account? <a href="/signup.html">Registrati</a></p>
+            </div>
+        </section>
+    </main>
+
+    <script src="/js/auth.js"></script>
+    <script src="/js/login.js"></script>
+</body>
+</html>

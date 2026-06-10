@@ -43,6 +43,12 @@ public class FeedbackService {
     }
 
     @Transactional(readOnly = true)
+    public List<FeedbackResponse> getFeedbacksByEventId(Long eventId) {
+        findEventById(eventId);
+        return feedbackMapper.toResponseList(feedbackRepository.findByEventIdOrderByIdDesc(eventId));
+    }
+
+    @Transactional(readOnly = true)
     public EventRatingResponse getEventRating(Long eventId) {
         findEventById(eventId);
 

@@ -3,6 +3,7 @@ package com.academy.eventhub.service;
 import com.academy.eventhub.dto.SpeakerRequest;
 import com.academy.eventhub.dto.SpeakerResponse;
 import com.academy.eventhub.exception.ResourceNotFoundException;
+import com.academy.eventhub.exception.ValidationException;
 import com.academy.eventhub.mapper.SpeakerMapper;
 import com.academy.eventhub.model.Speaker;
 import com.academy.eventhub.repository.SpeakerRepository;
@@ -45,6 +46,11 @@ public class SpeakerService {
     @Transactional
     public void deleteSpeaker(Long id) {
         Speaker speaker = findSpeakerById(id);
+
+        if (!speaker.getEvents().isEmpty()) {
+            throw new ValidationException("Cannot delete a speaker used by events");
+        }
+
         speakerRepository.delete(speaker);
     }
 

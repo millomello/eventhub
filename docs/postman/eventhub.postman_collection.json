@@ -1,0 +1,319 @@
+{
+  "info": {
+    "_postman_id": "4c2b8cde-7c2e-4f8f-9f85-eventhub001",
+    "name": "EventHub API",
+    "description": "Collection completa per testare le API principali del progetto EventHub.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:8080" },
+    { "key": "userEmail", "value": "mario.rossi@eventhub.local" },
+    { "key": "organizerEmail", "value": "organizer@eventhub.local" },
+    { "key": "adminEmail", "value": "admin@eventhub.local" },
+    { "key": "password", "value": "password" },
+    { "key": "eventId", "value": "1" },
+    { "key": "ticketId", "value": "1" },
+    { "key": "venueId", "value": "1" },
+    { "key": "speakerId", "value": "1" },
+    { "key": "userId", "value": "1" }
+  ],
+  "item": [
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "Signup",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"new.user@eventhub.local\",\n  \"password\": \"password\",\n  \"firstName\": \"New\",\n  \"lastName\": \"User\"\n}"
+            },
+            "url": "{{baseUrl}}/auth/signup"
+          }
+        },
+        {
+          "name": "Login check - User",
+          "request": {
+            "auth": { "type": "basic", "basic": [{ "key": "username", "value": "{{userEmail}}" }, { "key": "password", "value": "{{password}}" }] },
+            "method": "GET",
+            "url": "{{baseUrl}}/me/account"
+          }
+        },
+        {
+          "name": "Login check - Admin",
+          "request": {
+            "auth": { "type": "basic", "basic": [{ "key": "username", "value": "{{adminEmail}}" }, { "key": "password", "value": "{{password}}" }] },
+            "method": "GET",
+            "url": "{{baseUrl}}/me/account"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Me",
+      "item": [
+        {
+          "name": "Get my profile",
+          "request": {
+            "auth": { "type": "basic", "basic": [{ "key": "username", "value": "{{userEmail}}" }, { "key": "password", "value": "{{password}}" }] },
+            "method": "GET",
+            "url": "{{baseUrl}}/me"
+          }
+        },
+        {
+          "name": "Update my profile",
+          "request": {
+            "auth": { "type": "basic", "basic": [{ "key": "username", "value": "{{userEmail}}" }, { "key": "password", "value": "{{password}}" }] },
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"firstName\": \"Mario\",\n  \"lastName\": \"Rossi\",\n  \"bio\": \"Utente demo aggiornato da Postman.\",\n  \"city\": \"Roma\",\n  \"photoUrl\": \"\"\n}"
+            },
+            "url": "{{baseUrl}}/me"
+          }
+        },
+        {
+          "name": "My bookings",
+          "request": {
+            "auth": { "type": "basic", "basic": [{ "key": "username", "value": "{{userEmail}}" }, { "key": "password", "value": "{{password}}" }] },
+            "method": "GET",
+            "url": "{{baseUrl}}/me/bookings"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Events",
+      "item": [
+        {
+          "name": "List events",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/events?page=0&size=10&sort=startsAt,asc"
+          }
+        },
+        {
+          "name": "List events by date and tags",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/events?page=0&size=10&sort=startsAt,asc&date=2026-06-12&tagIds=1,2"
+          }
+        },
+        {
+          "name": "Get event by id",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/events/{{eventId}}"
+          }
+        },
+        {
+          "name": "Get event rating",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/events/{{eventId}}/rating"
+          }
+        },
+        {
+          "name": "Create event - Organizer",
+          "request": {
+            "auth": { "type": "basic", "basic": [{ "key": "username", "value": "{{organizerEmail}}" }, { "key": "password", "value": "{{password}}" }] },
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Postman Event\",\n  \"description\": \"Evento creato da Postman.\",\n  \"startsAt\": \"2026-12-01T18:00:00\",\n  \"endsAt\": \"2026-12-01T20:00:00\",\n  \"organizerId\": 4,\n  \"venueId\": 1,\n  \"tagIds\": [1, 2],\n  \"speakerIds\": [1]\n}"
+            },
+            "url": "{{baseUrl}}/events"
+          }
+        },
+        {
+          "name": "Update event - Organizer",
+          "request": {
+            "auth": { "type": "basic", "basic": [{ "key": "username", "value": "{{organizerEmail}}" }, { "key": "password", "value": "{{password}}" }] },
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Postman Event Updated\",\n  \"description\": \"Evento modificato da Postman.\",\n  \"startsAt\": \"2026-12-01T18:30:00\",\n  \"endsAt\": \"2026-12-01T20:30:00\",\n  \"organizerId\": 4,\n  \"venueId\": 1,\n  \"tagIds\": [1, 2],\n  \"speakerIds\": [1]\n}"
+            },
+            "url": "{{baseUrl}}/events/{{eventId}}"
+          }
+        },
+        {
+          "name": "Delete event - Admin",
+          "request": {
+            "auth": { "type": "basic", "basic": [{ "key": "username", "value": "{{adminEmail}}" }, { "key": "password", "value": "{{password}}" }] },
+            "method": "DELETE",
+            "url": "{{baseUrl}}/events/{{eventId}}"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Tickets",
+      "item": [
+        {
+          "name": "Book ticket",
+          "request": {
+            "auth": { "type": "basic", "basic": [{ "key": "username", "value": "{{userEmail}}" }, { "key": "password", "value": "{{password}}" }] },
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"type\": \"STANDARD\"\n}" },
+            "url": "{{baseUrl}}/events/{{eventId}}/book"
+          }
+        },
+        {
+          "name": "Cancel ticket",
+          "request": {
+            "auth": { "type": "basic", "basic": [{ "key": "username", "value": "{{userEmail}}" }, { "key": "password", "value": "{{password}}" }] },
+            "method": "DELETE",
+            "url": "{{baseUrl}}/tickets/{{ticketId}}"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Feedback",
+      "item": [
+        {
+          "name": "Create feedback for event",
+          "request": {
+            "auth": { "type": "basic", "basic": [{ "key": "username", "value": "{{userEmail}}" }, { "key": "password", "value": "{{password}}" }] },
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"rating\": 5,\n  \"comment\": \"Evento molto utile.\"\n}" },
+            "url": "{{baseUrl}}/events/{{eventId}}/feedback"
+          }
+        },
+        {
+          "name": "List feedbacks - Admin",
+          "request": {
+            "auth": { "type": "basic", "basic": [{ "key": "username", "value": "{{adminEmail}}" }, { "key": "password", "value": "{{password}}" }] },
+            "method": "GET",
+            "url": "{{baseUrl}}/feedbacks"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Catalog",
+      "item": [
+        { "name": "List tags", "request": { "method": "GET", "url": "{{baseUrl}}/tags" } },
+        {
+          "name": "List venues - Organizer/Admin",
+          "request": {
+            "auth": { "type": "basic", "basic": [{ "key": "username", "value": "{{organizerEmail}}" }, { "key": "password", "value": "{{password}}" }] },
+            "method": "GET",
+            "url": "{{baseUrl}}/venues"
+          }
+        },
+        {
+          "name": "List speakers - Organizer/Admin",
+          "request": {
+            "auth": { "type": "basic", "basic": [{ "key": "username", "value": "{{organizerEmail}}" }, { "key": "password", "value": "{{password}}" }] },
+            "method": "GET",
+            "url": "{{baseUrl}}/speakers"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Admin",
+      "item": [
+        {
+          "name": "List users",
+          "request": {
+            "auth": { "type": "basic", "basic": [{ "key": "username", "value": "{{adminEmail}}" }, { "key": "password", "value": "{{password}}" }] },
+            "method": "GET",
+            "url": "{{baseUrl}}/users"
+          }
+        },
+        {
+          "name": "Update user role",
+          "request": {
+            "auth": { "type": "basic", "basic": [{ "key": "username", "value": "{{adminEmail}}" }, { "key": "password", "value": "{{password}}" }] },
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"role\": \"ORGANIZER\"\n}" },
+            "url": "{{baseUrl}}/admin/users/{{userId}}/role"
+          }
+        },
+        {
+          "name": "Ban user",
+          "request": {
+            "auth": { "type": "basic", "basic": [{ "key": "username", "value": "{{adminEmail}}" }, { "key": "password", "value": "{{password}}" }] },
+            "method": "PATCH",
+            "url": "{{baseUrl}}/admin/users/{{userId}}/ban"
+          }
+        },
+        {
+          "name": "Unban user",
+          "request": {
+            "auth": { "type": "basic", "basic": [{ "key": "username", "value": "{{adminEmail}}" }, { "key": "password", "value": "{{password}}" }] },
+            "method": "PATCH",
+            "url": "{{baseUrl}}/admin/users/{{userId}}/unban"
+          }
+        },
+        {
+          "name": "Create venue",
+          "request": {
+            "auth": { "type": "basic", "basic": [{ "key": "username", "value": "{{adminEmail}}" }, { "key": "password", "value": "{{password}}" }] },
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"name\": \"Postman Venue\",\n  \"address\": \"Via Test 1\",\n  \"city\": \"Milano\",\n  \"capacity\": 120\n}" },
+            "url": "{{baseUrl}}/venues"
+          }
+        },
+        {
+          "name": "Update venue",
+          "request": {
+            "auth": { "type": "basic", "basic": [{ "key": "username", "value": "{{adminEmail}}" }, { "key": "password", "value": "{{password}}" }] },
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"name\": \"Postman Venue Updated\",\n  \"address\": \"Via Test 2\",\n  \"city\": \"Torino\",\n  \"capacity\": 150\n}" },
+            "url": "{{baseUrl}}/venues/{{venueId}}"
+          }
+        },
+        {
+          "name": "Delete venue",
+          "request": {
+            "auth": { "type": "basic", "basic": [{ "key": "username", "value": "{{adminEmail}}" }, { "key": "password", "value": "{{password}}" }] },
+            "method": "DELETE",
+            "url": "{{baseUrl}}/venues/{{venueId}}"
+          }
+        },
+        {
+          "name": "Create speaker",
+          "request": {
+            "auth": { "type": "basic", "basic": [{ "key": "username", "value": "{{adminEmail}}" }, { "key": "password", "value": "{{password}}" }] },
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"name\": \"Postman Speaker\",\n  \"bio\": \"Speaker creato da Postman.\",\n  \"photoUrl\": \"\"\n}" },
+            "url": "{{baseUrl}}/speakers"
+          }
+        },
+        {
+          "name": "Update speaker",
+          "request": {
+            "auth": { "type": "basic", "basic": [{ "key": "username", "value": "{{adminEmail}}" }, { "key": "password", "value": "{{password}}" }] },
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"name\": \"Postman Speaker Updated\",\n  \"bio\": \"Speaker aggiornato da Postman.\",\n  \"photoUrl\": \"\"\n}" },
+            "url": "{{baseUrl}}/speakers/{{speakerId}}"
+          }
+        },
+        {
+          "name": "Delete speaker",
+          "request": {
+            "auth": { "type": "basic", "basic": [{ "key": "username", "value": "{{adminEmail}}" }, { "key": "password", "value": "{{password}}" }] },
+            "method": "DELETE",
+            "url": "{{baseUrl}}/speakers/{{speakerId}}"
+          }
+        }
+      ]
+    }
+  ]
+}

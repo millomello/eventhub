@@ -23,8 +23,11 @@ public class SecurityConfig {
                 .csrf(csrf -> csrf.disable())
                 .httpBasic(Customizer.withDefaults())
                 .authorizeHttpRequests(auth -> auth
+                        .requestMatchers("/", "/index.html", "/events.html", "/event-detail.html", "/event-edit.html", "/me.html", "/my-bookings.html", "/feedback.html", "/organizer-events.html", "/admin.html", "/login.html", "/signup.html").permitAll()
+                        .requestMatchers("/css/**", "/js/**", "/images/**", "/favicon.ico").permitAll()
                         .requestMatchers(HttpMethod.POST, "/auth/signup").permitAll()
                         .requestMatchers(HttpMethod.GET, "/events", "/events/**").permitAll()
+                        .requestMatchers(HttpMethod.GET, "/tags").permitAll()
                         .requestMatchers("/swagger-ui.html", "/swagger-ui/**", "/v3/api-docs/**").permitAll()
 
                         .requestMatchers("/me/**").hasAnyRole("USER", "ORGANIZER", "ADMIN")
@@ -33,6 +36,10 @@ public class SecurityConfig {
                         .requestMatchers(HttpMethod.POST, "/events/*/feedback").hasAnyRole("USER", "ORGANIZER", "ADMIN")
                         .requestMatchers(HttpMethod.PUT, "/events/**").hasAnyRole("ORGANIZER", "ADMIN")
                         .requestMatchers(HttpMethod.DELETE, "/events/**").hasRole("ADMIN")
+                        .requestMatchers(HttpMethod.GET, "/venues", "/venues/**").hasAnyRole("ORGANIZER", "ADMIN")
+                        .requestMatchers(HttpMethod.GET, "/speakers", "/speakers/**").hasAnyRole("ORGANIZER", "ADMIN")
+                        .requestMatchers(HttpMethod.POST, "/tags").hasRole("ADMIN")
+                        .requestMatchers("/tags/**").hasRole("ADMIN")
                         .requestMatchers(HttpMethod.DELETE, "/tickets/**").hasAnyRole("USER", "ORGANIZER", "ADMIN")
                         .requestMatchers("/users/**").hasRole("ADMIN")
                         .requestMatchers("/profiles/**").hasRole("ADMIN")

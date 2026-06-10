@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="it">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Il mio profilo - EventHub</title>
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+    <div class="app-shell">
+        <header class="topbar">
+            <a class="brand" href="/index.html">
+                <span class="brand-mark">EH</span>
+                <span>EventHub</span>
+            </a>
+            <nav class="nav-actions" data-auth-action>
+                <a class="nav-link" href="/events.html">Eventi</a>
+                <a class="nav-link" href="/login.html">Accedi</a>
+                <a class="button" href="/signup.html">Registrati</a>
+            </nav>
+        </header>
+
+        <main class="main">
+            <section class="section-heading">
+                <div>
+                    <p class="eyebrow">Area personale</p>
+                    <h1>Il mio profilo</h1>
+                    <p>Modifica le informazioni visibili sul tuo profilo utente.</p>
+                </div>
+            </section>
+
+            <p class="status" data-page-status>Caricamento profilo...</p>
+
+            <section class="booking-panel" data-profile-content hidden>
+                <form class="form" data-profile-form>
+                    <div class="form-row">
+                        <div class="field">
+                            <label for="firstName">Nome</label>
+                            <input id="firstName" name="firstName" type="text" maxlength="100">
+                        </div>
+                        <div class="field">
+                            <label for="lastName">Cognome</label>
+                            <input id="lastName" name="lastName" type="text" maxlength="100">
+                        </div>
+                    </div>
+                    <div class="field">
+                        <label for="city">Citta</label>
+                        <input id="city" name="city" type="text" maxlength="100">
+                    </div>
+                    <div class="field">
+                        <label for="photoUrl">Foto profilo</label>
+                        <input id="photoUrl" name="photoUrl" type="text" maxlength="500" placeholder="/images/profile-placeholder.jpg">
+                    </div>
+                    <div class="field">
+                        <label for="bio">Bio</label>
+                        <textarea id="bio" name="bio" maxlength="1000"></textarea>
+                    </div>
+                    <div class="form-actions">
+                        <button class="button" type="submit">Salva profilo</button>
+                        <a class="button secondary" href="/index.html">Annulla</a>
+                    </div>
+                    <p class="status" data-profile-status></p>
+                </form>
+            </section>
+        </main>
+    </div>
+
+    <script src="/js/auth.js"></script>
+    <script src="/js/me.js"></script>
+</body>
+</html>

@@ -28,6 +28,7 @@ import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 
 import java.time.LocalDate;
+import java.util.List;
 import java.util.Set;
 
 @RestController
@@ -61,6 +62,12 @@ public class EventController {
     @Operation(summary = "Get average rating for an event")
     public EventRatingResponse getEventRating(@PathVariable Long id) {
         return feedbackService.getEventRating(id);
+    }
+
+    @GetMapping("/{id}/feedbacks")
+    @Operation(summary = "List feedbacks for an event")
+    public List<FeedbackResponse> getEventFeedbacks(@PathVariable Long id) {
+        return feedbackService.getFeedbacksByEventId(id);
     }
 
     @PostMapping("/{id}/feedback")

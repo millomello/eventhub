@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="it">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Registrati - EventHub</title>
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+    <main class="auth-layout">
+        <section class="auth-visual" aria-label="Sala conferenze"></section>
+        <section class="auth-panel">
+            <div class="auth-card">
+                <a class="brand" href="/index.html">
+                    <span class="brand-mark">EH</span>
+                    <span>EventHub</span>
+                </a>
+                <h1>Registrati</h1>
+                <p class="status">Crea un account standard per prenotare eventi e lasciare feedback.</p>
+
+                <form class="form" data-signup-form>
+                    <div class="field">
+                        <label for="firstName">Nome</label>
+                        <input id="firstName" name="firstName" type="text" autocomplete="given-name" required>
+                    </div>
+                    <div class="field">
+                        <label for="lastName">Cognome</label>
+                        <input id="lastName" name="lastName" type="text" autocomplete="family-name" required>
+                    </div>
+                    <div class="field">
+                        <label for="email">Email</label>
+                        <input id="email" name="email" type="email" autocomplete="email" required>
+                    </div>
+                    <div class="field">
+                        <label for="password">Password</label>
+                        <input id="password" name="password" type="password" autocomplete="new-password" minlength="6" required>
+                    </div>
+                    <button class="button" type="submit">Crea account</button>
+                    <p class="status" data-status></p>
+                </form>
+
+                <p class="muted-link">Hai già un account? <a href="/login.html">Accedi</a></p>
+            </div>
+        </section>
+    </main>
+
+    <script src="/js/auth.js"></script>
+    <script src="/js/signup.js"></script>
+</body>
+</html>

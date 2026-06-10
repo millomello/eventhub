@@ -56,7 +56,23 @@ public class EventService {
         LocalDateTime startOfNextDay = date != null ? date.plusDays(1).atStartOfDay() : null;
 
         if (tagIds == null || tagIds.isEmpty()) {
+            if (date == null) {
+                return eventRepository.findAllWithFiltersWithoutDate(venueId, organizerId, pageable)
+                        .map(this::toResponseWithAvailableSeats);
+            }
+
             return eventRepository.findAllWithFilters(startOfDay, startOfNextDay, venueId, organizerId, pageable)
+                    .map(this::toResponseWithAvailableSeats);
+        }
+
+        if (date == null) {
+            return eventRepository.findAllWithFiltersAndAllTagsWithoutDate(
+                            tagIds,
+                            tagIds.size(),
+                            venueId,
+                            organizerId,
+                            pageable
+                    )
                     .map(this::toResponseWithAvailableSeats);
         }
 
